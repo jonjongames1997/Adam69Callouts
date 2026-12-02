@@ -3,7 +3,8 @@ using Adam69Callouts.Common;
 
 namespace Adam69Callouts.Callouts
 {
-    [CalloutInterface("[Adam69 Callouts] Abandoned Vehicle", CalloutProbability.Medium, "Abandoned vehicle reported", "Code 1", "LEO")]
+    [CalloutInterface("[Adam69 Callouts] Abandoned Vehicle", CalloutProbability.Medium, "Abandoned vehicle reported", "Code 2", "LEO")]
+
     public class AbandonedVehicle : Callout
     {
         private static Vehicle _vehicle;
@@ -14,7 +15,7 @@ namespace Adam69Callouts.Callouts
         {
             _spawnPoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(500f));
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of an Abandoned Vehicle");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Abandoned_Vehicle_01", _spawnPoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Abandoned_Vehicle_Callout_Audio", _spawnPoint);
             CalloutMessage = "Abandoned Vehicle Reported";
             CalloutPosition = _spawnPoint;
 
@@ -29,14 +30,10 @@ namespace Adam69Callouts.Callouts
                 Game.LogTrivial("[Adam69 Callouts LOG]: Abandoned Vehicle callout accepted!");
                 LoggingManager.Log("Adam69 Callouts: Abandoned Vehicle callout accepted!");
             }
-            else
-            {
-                Settings.EnableLogs = false;
-            }
 
-                Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Abandoned Vehicle", "~b~Dispatch~w~: The vehicle has been spotted! Respond ~r~Code 2~w~.");
+            Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Abandoned Vehicle", "~b~Dispatch~w~: The vehicle has been spotted! Respond ~r~Code 2~w~.");
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Respond_Code_1_Audio");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Respond_Code_2_Audio");
 
             _vehicle = new Vehicle(_spawnPoint);
             if (_vehicle.IsValid())
@@ -51,7 +48,6 @@ namespace Adam69Callouts.Callouts
             }
             else
             {
-                // Only logs to file if debug mode is enabled to avoid spamming the log with useless info
                 if (Settings.EnableLogs)
                 {
                     Game.LogTrivial("[Adam69 Callouts LOG]: Failed to create vehicle.");
@@ -73,7 +69,7 @@ namespace Adam69Callouts.Callouts
         public override void Process()
         {
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.L))
+            if (Game.IsKeyDown(Settings.RequestTowTruck))
             {
                 Adam69Callouts.Common.PolicingRedefinedCompat.Slow(true);
                 Adam69Callouts.Common.PolicingRedefinedCompat.IsActive();
@@ -100,10 +96,8 @@ namespace Adam69Callouts.Callouts
                     BigMessageThread bigMessage = new BigMessageThread();
 
                     bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "You'll get 'em next time.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
-                }
-                else
-                {
-                    Settings.MissionMessages = false;
+
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                 }
 
                 if (Settings.EnableLogs)
@@ -114,7 +108,7 @@ namespace Adam69Callouts.Callouts
                 End();
             }
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            if (Game.IsKeyDown(Settings.EndCall))
             {
                 End();
             }
@@ -136,10 +130,8 @@ namespace Adam69Callouts.Callouts
                 BigMessageThread bigMessage = new BigMessageThread();
 
                 bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-            }
-            else
-            {
-                Settings.MissionMessages = false;
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
 
             base.End();
@@ -149,10 +141,6 @@ namespace Adam69Callouts.Callouts
                 Game.LogTrivial("[Adam69 Callouts LOG]: Abandoned Vehicle callout is CODE 4!");
 
                 LoggingManager.Log("Adam69 Callouts: Abandoned Vehicle callout is CODE 4!");
-            }
-            else
-            {
-                Settings.EnableLogs = false;
             }
         }
     }
