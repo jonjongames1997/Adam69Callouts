@@ -3,9 +3,12 @@ using Adam69Callouts.Common;
 
 namespace Adam69Callouts.Callouts
 {
-    [CalloutInterface("[Adam69 Callouts] Bicycle Pursuit", CalloutProbability.Medium, "Bicyclist evading arrest", "CODE 3", "LSPD")]
+    [CalloutInterface("[Adam69 Callouts] Bicycle Pursuit", CalloutProbability.High, "Bicyclist evading arrest", "CODE 3", "LSPD")]
+
     public class BicyclePursuit : Callout
     {
+
+
         private static readonly string[] bikeList = { "bmx", "cruiser", "fixter", "scorcher", "tribike", "tribike2", "tribike3" };
         private static Vehicle bicycle;
         private static Blip blip;
@@ -14,12 +17,26 @@ namespace Adam69Callouts.Callouts
         private static LHandle pursuit;
         private static bool pursuitCreated = false;
 
+        public static bool IsDlcInstalled(uint dlcHash)
+        {
+            return NativeFunction.CallByName<bool>("IS_DLC_PRESENT", dlcHash);
+        }
+
         public override bool OnBeforeCalloutDisplayed()
         {
+            if (!DLCManager.AreRequiredDLCsInstalled())
+            {
+                string missing = DLCManager.GetMissingDLC();
+                Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~r~DLC Missing", "~w~Adam69 Callouts", $"Required DLC '{missing}' is not installed. This callout will not function properly.");
+                Game.LogTrivial("Adam69 Callouts [LOG]: Required DLC '" + missing + "' is not installed. This callout will not function properly.");
+                LoggingManager.Log("Adam69 Callouts [LOG]: Required DLC '" + missing + "' is not installed. This callout will not function properly.");
+                return false;
+            }
+
             spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(1000f));
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A civilian is evading arrest");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Bicycle_Pursuit", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Bicycle_Pursuit_Crimes_01", spawnpoint);
             CalloutMessage = "Bicycle Pursuit Reported";
             CalloutPosition = spawnpoint;
 
@@ -94,12 +111,6 @@ namespace Adam69Callouts.Callouts
                 {
                     Game.LogTrivial("Adam69 Callouts [LOG]: Help messages are disabled in the config file.");
                 }
-                else
-                {
-                    Settings.EnableLogs = false;
-                }
-
-                Settings.HelpMessages = false;
             }
 
             if (MainPlayer.IsDead)
@@ -109,10 +120,8 @@ namespace Adam69Callouts.Callouts
                     BigMessageThread bigMessage = new BigMessageThread();
 
                     bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "~r~You have failed the callout.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
-                }
-                else
-                {
-                    Settings.MissionMessages = false;
+                    
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                 }
 
                 End();
@@ -141,19 +150,20 @@ namespace Adam69Callouts.Callouts
             if (suspect != null && suspect.Exists()) suspect.Dismiss();
             if (bicycle != null && bicycle.Exists()) bicycle.Delete();
             if (blip != null && blip.Exists()) blip.Delete();
+            
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Bicycle Pursuit", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
 
             if (Settings.MissionMessages)
             {
-
                 BigMessageThread bigMessage = new BigMessageThread();
 
                 bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
             else
             {
-                Settings.MissionMessages = false;
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
 
             base.End();
@@ -162,10 +172,6 @@ namespace Adam69Callouts.Callouts
             {
                 Game.LogTrivial("Adam69 Callouts [LOG]: Bicycle Pursuit callout is Code 4!");
                 LoggingManager.Log("Adam69 Callouts [LOG]: Bicycle Pursuit callout has ended.");
-            }
-            else
-            {
-                Settings.EnableLogs = false;
             }
         }
     }
