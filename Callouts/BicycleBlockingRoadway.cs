@@ -20,13 +20,13 @@ namespace Adam69Callouts.Callouts
         private static bool trafficStopped = false;
         private static bool trafficOverrideEnabled = false;
 
-        // Saved multipliers (best-effort; game does not expose getters reliably, so we use configured restore value)
         private static float savedVehicleDensity = 1f;
         private static float savedRandomVehicleDensity = 1f;
         private static float savedParkedVehicleDensity = 1f;
 
         public override bool OnBeforeCalloutDisplayed()
         {
+            // Possible locations for the bicycle blocking the roadway
             List<Vector3> list = new()
             {
                 new(-1146.43f, -1496.17f, 4.37f),
@@ -145,32 +145,44 @@ namespace Adam69Callouts.Callouts
             if (thebike != null && thebike.Exists()) thebike.Dismiss();
             if (blip != null && blip.Exists()) blip.Delete();
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Vehicle Blocking Crosswalk", "~b~You~w~: Dispatch, we are ~g~CODE4~w~. Show me back 10-8.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
 
             // Restore traffic when the callout ends
             if (trafficStopped) RestoreTraffic();
 
-            base.End();
+            if (Settings.MissionMessages)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
+
+                bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
+            }
 
             if (Settings.EnableLogs)
             {
                 Game.LogTrivial("[Adam69 Callouts LOG]: Bicycle Blocking Roadway callout is CODE4!");
             }
+
+            base.End();
         }
 
         private static void StopTraffic()
         {
             try
             {
-                // Immediately clear nearby vehicles to reduce collisions
+              
                 NativeFunction.Natives.CLEAR_AREA_OF_VEHICLES(spawnpoint.X, spawnpoint.Y, spawnpoint.Z, Settings.TrafficStopRadius, false, false, false, false, false);
 
-                // Save current multipliers (best effort). The game does not provide reliable GET natives for these, so use configured restore value.
+               
                 savedVehicleDensity = Settings.TrafficRestoreMultiplier;
                 savedRandomVehicleDensity = Settings.TrafficRestoreMultiplier;
                 savedParkedVehicleDensity = Settings.TrafficRestoreMultiplier;
 
-                // Enable per-frame override in Process()
+                
                 trafficOverrideEnabled = true;
                 trafficStopped = true;
 
@@ -181,7 +193,7 @@ namespace Adam69Callouts.Callouts
             }
             catch
             {
-                // Fail silently; not critical
+                
             }
         }
 
@@ -189,10 +201,10 @@ namespace Adam69Callouts.Callouts
         {
             try
             {
-                // Disable per-frame override so game returns to normal behavior
+               
                 trafficOverrideEnabled = false;
 
-                // Apply saved multipliers for the current frame to reduce visual glitches (best-effort)
+                
                 NativeFunction.Natives.SET_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(savedVehicleDensity);
                 NativeFunction.Natives.SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(savedRandomVehicleDensity);
                 NativeFunction.Natives.SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(savedParkedVehicleDensity);
