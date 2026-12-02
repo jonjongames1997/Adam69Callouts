@@ -1,6 +1,6 @@
 ﻿Changelog:
 
-[October 29, 2026]
+[December 2026]
 
 v0.4.9:
 
@@ -12,7 +12,10 @@ v0.4.9:
 - Added Adam69Callouts.Common with Policing Redefined Helper (Visual Studio was having its quirky moment where it wouldn't detect the Polciing Redefined dll in the references in the project.)
 - Disabled Spectrum Alert  - Florida Based callout for a complete rewrite.
 - Added missing audio for Spectrum Alert callout
-- Reworked most of the callout audio (NO MORE LOUD ASS DISPATCH)
+- Reworked all of the callout dispatch audio (NO MORE LOUD ASS DISPATCH)
+- Updated the Adam69Callouts Notification icon.
+- Added new dispatch audio that will roast you for completing or dying from a callout (This is an experiment that I'm testing out.)
+
 
 [July 21, 2026]
 
