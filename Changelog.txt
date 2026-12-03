@@ -15,7 +15,8 @@ v0.4.9:
 - Reworked all of the callout dispatch audio (NO MORE LOUD ASS DISPATCH)
 - Updated the Adam69Callouts Notification icon.
 - Added new dispatch audio that will roast you for completing or dying from a callout (This is an experiment that I'm testing out.)
-
+- Added 5 new locations for "Lost Dog" callout.
+- 
 
 [July 21, 2026]
 
