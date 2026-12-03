@@ -26,6 +26,8 @@ namespace Adam69Callouts
                     Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                     Game.AddConsoleCommands();
                     Settings.LoadSettings();
+                    LoadConfig();
+                    
                     if (Settings.EnableLogs)
                     {
                         LoggingManager.Log("Adam69 Callouts: Plugin initialized successfully.");
@@ -132,6 +134,13 @@ namespace Adam69Callouts
         {
             int registered = 0;
 
+            if (DLCManager.IsDLCInstalled("sp_bicyclepatrol"))
+            {
+                if (Settings.BicyclePursuit) { Functions.RegisterCallout(typeof(BicyclePursuit)); }
+                registered++;
+                Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~g~DLC Pack Found!", "~b~sp_bicyclepatrol~w~ DLC Pack detected! Loading Bicycle Pursuit callout...");
+            }
+
             if (DLCManager.IsDLCInstalled("mp2025_01"))
             {
                 if (Settings.DrugsFound) { Functions.RegisterCallout(typeof(DrugsFound)); }
@@ -180,7 +189,6 @@ namespace Adam69Callouts
             Game.Console.Print("================================================== Adam69 Callouts ===================================================");
             Game.Console.Print();
             if (Settings.VehicleBlockingSidewalk) { Functions.RegisterCallout(typeof(VehicleBlockingSidewalk)); }
-            if (Settings.BicyclePursuit) { Functions.RegisterCallout(typeof(BicyclePursuit)); }
             if (Settings.PersonCarryingAConcealedWeapon) { Functions.RegisterCallout(typeof(PersonCarryingAConcealedWeapon)); }
             if (Settings.Loitering) { Functions.RegisterCallout(typeof(Loitering)); }
             if (Settings.VehicleBlockingCrosswalk) { Functions.RegisterCallout(typeof(VehicleBlockingCrosswalk)); }
