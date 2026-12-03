@@ -31,7 +31,12 @@ namespace Adam69Callouts.Callouts
                 new(-1034.22f, -2738.51f, 20.17f),
                 new(1235.33f, 2724.11f, 38.01f),
                 new(-205.44f, 6316.12f, 31.49f),
-                new(1754.22f, 3253.11f, 41.13f)
+                new(1754.22f, 3253.11f, 41.13f),
+                new(),
+                new(),
+                new(),
+                new(),
+                new(),
             };
             spawnPoint = LocationChooser.ChooseNearestLocation(possible);
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 80f);
@@ -101,7 +106,7 @@ namespace Adam69Callouts.Callouts
 
             try
             {
-                // Talk to owner for details
+                // Talk to owner for details about the lost dog
                 if (owner != null && owner.Exists() && MainPlayer.DistanceTo(owner) <= 12f && dialogStage == 0)
                 {
                     if (Settings.HelpMessages)
@@ -125,7 +130,7 @@ namespace Adam69Callouts.Callouts
                 {
                     if (Settings.HelpMessages)
                     {
-                        Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to calm the dog. Press ~y~" + Settings.CallAnimalControlKey.ToString() + "~w~ to call Animal Control.");
+                        Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to calm the dog. Press ~y~" + Settings.CallAnimalControlKey.ToString() + "~w~ to call Animal Control.");
                     }
 
                     if (Game.IsKeyDown(Settings.CallAnimalControlKey))
@@ -185,7 +190,6 @@ namespace Adam69Callouts.Callouts
                     }
                 }
 
-                // When dog is following and player approaches owner, perform handover sequence
                 if (dogIsLeashed && dog != null && dog.Exists() && owner != null && owner.Exists() && MainPlayer.DistanceTo(owner) <= 6f && !handingOver)
                 {
                     handingOver = true;
@@ -193,31 +197,25 @@ namespace Adam69Callouts.Callouts
                     {
                         try
                         {
-                            // Stop follow behavior
                             dog.Tasks.Clear();
 
-                            // Move dog close to owner
                             Vector3 ownerStand = owner.Position.Around2D(0.5f, 1.2f);
                             dog.Tasks.GoToOffsetFromEntity(owner, 0.5f, 0f, 1.0f);
 
-                            // Short pause to let dog move
                             GameFiber.Sleep(1000);
 
-                            // Player plays a give/hand-off animation (best-effort)
                             try
                             {
                                 MainPlayer.Tasks.PlayAnimation(new AnimationDictionary("mp_common"), "givetake1_a", 2f, AnimationFlags.None);
                             }
                             catch { }
 
-                            // Owner plays a grateful/receive animation (best-effort)
                             try
                             {
                                 owner.Tasks.PlayAnimation(new AnimationDictionary("mini@repair"), "fixing_a_ped", 2f, AnimationFlags.None);
                             }
                             catch { }
 
-                            // Dog sits or plays a calm animation
                             try
                             {
                                 dog.Tasks.PlayAnimation(new AnimationDictionary("creatures@dog@move"), "sit", 2f, AnimationFlags.None);
@@ -226,7 +224,6 @@ namespace Adam69Callouts.Callouts
 
                             GameFiber.Sleep(2000);
 
-                            // Dialogue and finalization
                             Game.DisplaySubtitle("~g~Owner~w~: Oh my god, thank you so much! You're a lifesaver.");
                             GameFiber.Sleep(1800);
                             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "Lost Dog", "~b~You~w~: The dog has been reunited. Code 4.");
@@ -252,13 +249,19 @@ namespace Adam69Callouts.Callouts
                     });
                 }
 
-                // Player death or manual end
                 if (MainPlayer.IsDead)
                 {
                     if (Settings.MissionMessages)
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
-                        bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You have fallen in the line of duty.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                        bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "~r~You have failed the callout.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
+                    }
+                    else
+                    {
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Roasted_Audio_01");
                     }
 
                     if (Settings.EnableLogs)
@@ -294,12 +297,18 @@ namespace Adam69Callouts.Callouts
                 if (ownerBlip != null && ownerBlip.Exists()) ownerBlip.Delete();
 
                 Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "Lost Dog", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
 
                 if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "Dog reunited with owner. You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                    bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
+                }
+                else
+                {
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
                 }
             }
             catch
