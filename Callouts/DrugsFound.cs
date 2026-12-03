@@ -58,7 +58,7 @@ namespace Adam69Callouts.Callouts
             leoVehicleSpawn = new Vector3(1000.69f, -1958.26f, 30.86f);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of illegal drugs found by a nearby citizen.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("A_CIVILIAN_REQUIRING_ASSISTANCE_01", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Drugs_Found_Crimes_01", spawnpoint);
             CalloutMessage = "Illegal drugs found";
             CalloutPosition = spawnpoint;
 
@@ -70,10 +70,10 @@ namespace Adam69Callouts.Callouts
             if (Settings.EnableLogs)
             {
                 Game.LogTrivial("Adam69 Callouts [LOG]: Drugs Found callout has been accepted!");
+                LoggingManager.Log("Adam69 Callouts [LOG]: Drugs Found callout has been accepted!");
             }
 
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~y~Drugs Found", "~b~Dispatch~w~: The caller has been located. Respond ~r~Code 2~w~.");
-            LoggingManager.Log("Adam69 Callouts [LOG]: Drugs Found callout has been accepted!");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Respond_Code_2_Audio");
 
@@ -99,7 +99,7 @@ namespace Adam69Callouts.Callouts
 
             policeVehicle = new Vehicle(backupVehicle[rng.Next(backupVehicle.Length)], leoVehicleSpawn, 0f) { IsPersistent = true };
 
-            // Turn on police lights - guard with null/valid check
+            // Turn on police lights
             try
             {
                 if (policeVehicle != null && policeVehicle.IsValid())
