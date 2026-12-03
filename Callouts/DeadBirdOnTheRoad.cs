@@ -104,31 +104,26 @@ namespace Adam69Callouts.Callouts
 
             if (MainPlayer.IsDead)
             {
-                
+
                 if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                    bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "~r~What was the plan there exactly?", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                 }
                 else
                 {
-                    Settings.MissionMessages = false;
-                    if (Settings.EnableLogs)
-                    {
-                        Game.LogTrivial("[LOG]: Mission messages are disabled in the config file.");
-                    }
-                    else
-                    {
-                        Settings.EnableLogs = false;
-                    }
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Roasted_Audio_01");
                 }
 
                 End();
             }
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            if (Game.IsKeyDown(Settings.EndCall))
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
 
                 End();
             }
@@ -140,18 +135,23 @@ namespace Adam69Callouts.Callouts
         {
             if (deadBird != null && deadBird.Exists()) deadBird.Dismiss();
             if (deadBirdBlip != null && deadBirdBlip.Exists()) deadBirdBlip.Delete();
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Dead Bird On The Road", "~b~You~w~: We are Code 4. Show me back 10-8!");
 
             if (Settings.MissionMessages)
             {
-                BigMessageThread bigMessage = new();
-                bigMessage.MessageInstance.ShowColoredShard("MISSION SUCCESS!", "You have successfully cleared the dead bird from the road.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                BigMessageThread bigMessage = new BigMessageThread();
+
+                bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
+
+                Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Dead Bird On The Road", "~b~You~w~: We are Code 4. Show me back 10-8!");
             }
             else
             {
-                Settings.MissionMessages = false;
-                Game.LogTrivial("[LOG]: Mission messages are disabled in the config file.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
+
+                Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Dead Bird On The Road", "~b~You~w~: We are Code 4. Show me back 10-8!");
             }
 
             base.End();
