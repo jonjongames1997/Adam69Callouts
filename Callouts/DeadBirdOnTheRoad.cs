@@ -54,7 +54,7 @@ namespace Adam69Callouts.Callouts
             deadBird.Kill();
             deadBird.IsValid();
 
-            NativeFunction.Natives.APPLY_PED_DAMAGE_PACK(deadBird, "Hit By Vehicle", 1f, 1f);
+            NativeFunction.Natives.APPLY_PED_DAMAGE_PACK(deadBird, "BigHitByVehicle", 1f, 1f);
 
             deadBirdBlip = deadBird.AttachBlip();
             deadBirdBlip.Color = System.Drawing.Color.Red;
