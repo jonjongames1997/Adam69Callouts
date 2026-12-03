@@ -78,7 +78,6 @@ namespace Adam69Callouts.Callouts
             if (thebike != null && thebike.Exists()) thebike.Delete();
             if (blip != null && blip.Exists()) blip.Delete();
 
-            // Ensure traffic restored if callout not accepted
             if (trafficStopped) RestoreTraffic();
 
             base.OnCalloutNotAccepted();
@@ -86,7 +85,6 @@ namespace Adam69Callouts.Callouts
 
         public override void Process()
         {
-            // While traffic override is enabled, apply configured multipliers each frame (these natives are per-frame overrides)
             if (trafficOverrideEnabled)
             {
                 try
@@ -98,11 +96,11 @@ namespace Adam69Callouts.Callouts
                 }
                 catch
                 {
-                    // ignore any native call failures
+
                 }
             }
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.L))
+            if (Game.IsKeyDown(Settings.RequestTowTruck))
             {
                 Adam69Callouts.Common.PolicingRedefinedCompat.RequestTowService(thebike);
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Tow_Truck_Audio");
@@ -122,18 +120,27 @@ namespace Adam69Callouts.Callouts
                 if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "You'll get 'em next time.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                    bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "~r~You have failed the callout.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                 }
+                else
+                {
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Roasted_Audio_01");
+                }
+
                 End();
             }
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            if (Game.IsKeyDown(Settings.EndCall))
             {
                 if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "You are now ~g~CODE4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
                 }
+
                 End();
             }
 
