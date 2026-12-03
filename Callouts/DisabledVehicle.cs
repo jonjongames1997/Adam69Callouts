@@ -43,7 +43,7 @@ namespace Adam69Callouts.Callouts
 
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Disabled vehicle blocking traffic. Traffic control needed.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("WE_HAVE CRIME_SUSPICIOUS_VEHICLE IN_OR_ON_POSITION", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Disabled_Vehicle_01", spawnpoint);
             CalloutMessage = "Disabled Vehicle";
             CalloutPosition = spawnpoint;
 
@@ -150,14 +150,14 @@ namespace Adam69Callouts.Callouts
             try
             {
                 // Speak with driver
-                if (MainPlayer.DistanceTo(driver) <= 4f && conversationCounter < 7)
+                if (MainPlayer.DistanceTo(driver) <= 10f && conversationCounter < 7)
                 {
                     if (Settings.HelpMessages && conversationCounter == 0)
                     {
-                        Game.DisplayHelp("Press ~y~Y~w~ to speak with the driver.");
+                        Game.DisplayHelp("Press ~y~" + Settings.Dialog + " ~w~ to speak with the driver.");
                     }
 
-                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                    if (Game.IsKeyDown(Settings.Dialog))
                     {
                         conversationCounter++;
                         HandleConversation();
@@ -170,7 +170,14 @@ namespace Adam69Callouts.Callouts
                     if (Settings.MissionMessages)
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
-                        bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "You are now ~r~CODE 4~w~.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                        bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "~r~The chief ain't gonna be happy with you, broski.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
+                    }
+                    else
+                    {
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Roasted_Audio_01");
                     }
                     End();
                     return;
@@ -264,12 +271,18 @@ namespace Adam69Callouts.Callouts
             SafeDeleteBlip(driverBlip);
 
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~y~Disabled Vehicle", "~b~You~w~: Dispatch, tow truck en route. Scene cleared. We are ~g~Code 4~w~.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
-
+            
             if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Return to patrol!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
 
             base.End();
