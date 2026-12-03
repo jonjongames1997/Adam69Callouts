@@ -26,19 +26,16 @@ namespace Adam69Callouts.Callouts
         private static LHandle pursuit;
 
 
-        // Helper: safely detect if a ped has a weapon (guards against invalid PedInventory)
         private static bool TryPedHasWeapon(Ped ped, WeaponHash weapon)
         {
             if (ped == null || !ped.Exists() || !ped.IsValid()) return false;
 
             try
             {
-                // Access Inventory safely; this can throw if PedInventory is invalid
                 return ped.Inventory != null && ped.Inventory.Weapons.Contains(weapon);
             }
             catch
             {
-                // Fallback to native check if Inventory is invalid
                 try
                 {
                     return (bool)NativeFunction.Natives.HAS_PED_GOT_WEAPON(ped, (int)weapon);
@@ -50,7 +47,6 @@ namespace Adam69Callouts.Callouts
             }
         }
 
-        // Helper: safely give a weapon to a ped, falling back to native if Inventory is invalid
         private static void SafeGiveWeapon(Ped ped, WeaponHash weapon)
         {
             if (ped == null || !ped.Exists() || !ped.IsValid()) return;
@@ -61,19 +57,17 @@ namespace Adam69Callouts.Callouts
             }
             catch
             {
-                // Fallback native: give weapon and equip it
                 try
                 {
                     NativeFunction.Natives.GIVE_WEAPON_TO_PED(ped, (int)weapon, 0, false, true);
                 }
                 catch
                 {
-                    // swallow - best effort
+
                 }
             }
         }
 
-        // Helper: safely equip a weapon on a ped, falling back to native if Inventory is invalid
         private static void SafeEquipWeapon(Ped ped, WeaponHash weapon)
         {
             if (ped == null || !ped.Exists() || !ped.IsValid()) return;
@@ -90,7 +84,7 @@ namespace Adam69Callouts.Callouts
                 }
                 catch
                 {
-                    // swallow - best effort
+
                 }
             }
         }
@@ -103,7 +97,7 @@ namespace Adam69Callouts.Callouts
             victimHeading = 284.96f;
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of a knife attack in progress");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_ASSAULT_ON_A_CIVILIAN", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Knife_Attack_Crimes_01", spawnpoint);
             CalloutMessage = "Knife Attack Reported";
             CalloutPosition = spawnpoint;
 
@@ -183,10 +177,8 @@ namespace Adam69Callouts.Callouts
 
         public override void Process()
         {
-            // Ensure suspect is valid before accessing Inventory or other members to avoid invalid PedInventory exceptions
             if (suspect != null && suspect.Exists() && suspect.IsValid())
             {
-                // Use safe helpers instead of direct Inventory access which can throw
                 if (!TryPedHasWeapon(suspect, WeaponHash.Knife) && suspect.DistanceTo(MainPlayer.GetOffsetPosition(Vector3.RelativeFront)) < 20f)
                 {
                     SafeGiveWeapon(suspect, WeaponHash.Knife);
@@ -253,23 +245,25 @@ namespace Adam69Callouts.Callouts
             }
             base.Process();
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.K))
+            if (Game.IsKeyDown(Settings.CallAmbulanceKey))
             {
                 Adam69Callouts.Common.PolicingRedefinedCompat.RequestCode3Ambulance(spawnpoint);
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Call_Ambulance_Audio");
                 Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Dispatch:", "An Ambulance has been called to the scene.");
             }
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            if (Game.IsKeyDown(Settings.EndCall))
             {
                 if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("Suspect Neutralized!", "You are now ~r~CODE 4~w~.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
                 }
                 else
                 {
-                    Settings.MissionMessages = false;
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
                 }
 
                 this.End();
@@ -282,20 +276,21 @@ namespace Adam69Callouts.Callouts
             if (victim != null && victim.Exists()) victim.Dismiss();
             if (suspectBlip != null && suspectBlip.Exists()) suspectBlip.Delete();
             if (victimBlip != null && victimBlip.Exists()) victimBlip.Delete();
-
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
+            
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "Person With A Knife", "~w~Dispatch: The scene is now ~r~CODE 4~w~.");
 
             if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "You are now ~r~CODE 4~w~.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
             else
             {
-                Settings.MissionMessages = false;
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
-            base.End();
 
             if (Settings.EnableLogs)
             {
@@ -308,6 +303,8 @@ namespace Adam69Callouts.Callouts
             {
                 Settings.EnableLogs = false;
             }
+
+            base.End();
         }
     }
 }
