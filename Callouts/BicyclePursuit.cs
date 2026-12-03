@@ -120,14 +120,18 @@ namespace Adam69Callouts.Callouts
                     BigMessageThread bigMessage = new BigMessageThread();
 
                     bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "~r~You have failed the callout.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
-                    
+
                     LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
+                }
+                else
+                {
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Roasted_Audio_01");
                 }
 
                 End();
             }
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            if (Game.IsKeyDown(Settings.EndCall))
             {
                 if (Settings.MissionMessages)
                 {
