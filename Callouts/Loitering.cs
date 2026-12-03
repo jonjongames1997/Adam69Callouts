@@ -17,7 +17,7 @@ namespace Adam69Callouts.Callouts
 
             spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(100f));
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("SUSPICIOUS_PERSON", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Loitering_Crimes_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of loitering");
             CalloutMessage = "Person Loitering Reported";
             CalloutPosition = spawnpoint;
@@ -85,13 +85,13 @@ namespace Adam69Callouts.Callouts
                 if (MainPlayer.DistanceTo(suspect) <= 10f)
                 {
 
-                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                    if (Game.IsKeyDown(Settings.Dialog))
                     {
                         if (MainPlayer.DistanceTo(suspect) <= 10f)
                         {
                             if (Settings.HelpMessages)
                             {
-                                Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to interact with suspect.");
+                                Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with suspect.");
                             }
                             else
                             {
@@ -160,17 +160,20 @@ namespace Adam69Callouts.Callouts
                 if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                    bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "~r~You have failed the callout.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                 }
                 else
                 {
-                    Settings.MissionMessages = false;
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Roasted_Audio_01");
                 }
 
                 End();
             }
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            if (Game.IsKeyDown(Settings.EndCall))
             {
                 End();
             }
@@ -181,17 +184,18 @@ namespace Adam69Callouts.Callouts
             if (suspect) suspect.Dismiss();
             if (susBlip) susBlip.Delete();
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Loitering", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
 
             if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
                 bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
             else
             {
-                Settings.MissionMessages = false;
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
 
             base.End();
