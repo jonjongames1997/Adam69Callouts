@@ -3,16 +3,16 @@
   "WorkspaceRootPath": "D:\\Adam69Callouts\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|d:\\adam69callouts\\callouts\\officerdown.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|solutionrelative:callouts\\officerdown.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|d:\\adam69callouts\\callouts\\clowncarpursuit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|solutionrelative:callouts\\clowncarpursuit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|d:\\adam69callouts\\utilities\\configmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|solutionrelative:utilities\\configmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|d:\\adam69callouts\\callouts\\bicycleblockingroadway.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|solutionrelative:callouts\\bicycleblockingroadway.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|d:\\adam69callouts\\callouts\\deadbirdontheroad.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|solutionrelative:callouts\\deadbirdontheroad.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|d:\\adam69callouts\\callouts\\bicyclepursuit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|solutionrelative:callouts\\bicyclepursuit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|D:\\Adam69Callouts\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -21,14 +21,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|D:\\Adam69Callouts\\changelog.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|solutionrelative:changelog.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|d:\\adam69callouts\\stuff\\globalusing.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|solutionrelative:stuff\\globalusing.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|d:\\adam69callouts\\utilities\\globalsmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C330EC03-8BB7-467B-A80A-544D0C7839DE}|Adam69Callouts.csproj|solutionrelative:utilities\\globalsmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -48,7 +40,7 @@
               "RelativeDocumentMoniker": "Main.cs",
               "ToolTip": "D:\\Adam69Callouts\\Main.cs",
               "RelativeToolTip": "Main.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAbAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvx0AAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-24T15:47:10.435Z",
               "IsPinned": true,
@@ -62,7 +54,7 @@
               "RelativeDocumentMoniker": "Changelog.txt",
               "ToolTip": "D:\\Adam69Callouts\\Changelog.txt",
               "RelativeToolTip": "Changelog.txt",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABIAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvxEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
               "WhenOpened": "2026-08-24T18:12:17.768Z",
               "IsPinned": true,
@@ -71,87 +63,41 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "OfficerDown.cs",
-              "DocumentMoniker": "D:\\Adam69Callouts\\Callouts\\OfficerDown.cs",
-              "RelativeDocumentMoniker": "Callouts\\OfficerDown.cs",
-              "ToolTip": "D:\\Adam69Callouts\\Callouts\\OfficerDown.cs",
-              "RelativeToolTip": "Callouts\\OfficerDown.cs",
-              "ViewState": "AgIAACABAAAAAAAAAAAAAJQAAAArAAAAAAAAAA==",
+              "Title": "ClownCarPursuit.cs",
+              "DocumentMoniker": "D:\\Adam69Callouts\\Callouts\\ClownCarPursuit.cs",
+              "RelativeDocumentMoniker": "Callouts\\ClownCarPursuit.cs",
+              "ToolTip": "D:\\Adam69Callouts\\Callouts\\ClownCarPursuit.cs*",
+              "RelativeToolTip": "Callouts\\ClownCarPursuit.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-05T04:40:31.875Z",
+              "WhenOpened": "2026-12-02T21:57:45.261Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "DeadBirdOnTheRoad.cs",
-              "DocumentMoniker": "D:\\Adam69Callouts\\Callouts\\DeadBirdOnTheRoad.cs",
-              "RelativeDocumentMoniker": "Callouts\\DeadBirdOnTheRoad.cs",
-              "ToolTip": "D:\\Adam69Callouts\\Callouts\\DeadBirdOnTheRoad.cs",
-              "RelativeToolTip": "Callouts\\DeadBirdOnTheRoad.cs",
-              "ViewState": "AgIAADMAAAAAAAAAAAAAABcAAABEAAAAAAAAAA==",
+              "Title": "BicyclePursuit.cs",
+              "DocumentMoniker": "D:\\Adam69Callouts\\Callouts\\BicyclePursuit.cs",
+              "RelativeDocumentMoniker": "Callouts\\BicyclePursuit.cs",
+              "ToolTip": "D:\\Adam69Callouts\\Callouts\\BicyclePursuit.cs",
+              "RelativeToolTip": "Callouts\\BicyclePursuit.cs",
+              "ViewState": "AgIAAGwAAAAAAAAAAADwv3UAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-05T02:54:39.413Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "GlobalUsing.cs",
-              "DocumentMoniker": "D:\\Adam69Callouts\\Stuff\\GlobalUsing.cs",
-              "RelativeDocumentMoniker": "Stuff\\GlobalUsing.cs",
-              "ToolTip": "D:\\Adam69Callouts\\Stuff\\GlobalUsing.cs",
-              "RelativeToolTip": "Stuff\\GlobalUsing.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAA7AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-05T02:51:00.072Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "GlobalsManager.cs",
-              "DocumentMoniker": "D:\\Adam69Callouts\\Utilities\\GlobalsManager.cs",
-              "RelativeDocumentMoniker": "Utilities\\GlobalsManager.cs",
-              "ToolTip": "D:\\Adam69Callouts\\Utilities\\GlobalsManager.cs",
-              "RelativeToolTip": "Utilities\\GlobalsManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-05T02:50:54.816Z",
+              "WhenOpened": "2026-12-02T22:39:34.648Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "ConfigManager.cs",
-              "DocumentMoniker": "D:\\Adam69Callouts\\Utilities\\ConfigManager.cs",
-              "RelativeDocumentMoniker": "Utilities\\ConfigManager.cs",
-              "ToolTip": "D:\\Adam69Callouts\\Utilities\\ConfigManager.cs",
-              "RelativeToolTip": "Utilities\\ConfigManager.cs",
-              "ViewState": "AgIAAKUAAAAAAAAAAAAAAC8AAAAhAAAAAAAAAA==",
+              "Title": "BicycleBlockingRoadway.cs",
+              "DocumentMoniker": "D:\\Adam69Callouts\\Callouts\\BicycleBlockingRoadway.cs",
+              "RelativeDocumentMoniker": "Callouts\\BicycleBlockingRoadway.cs",
+              "ToolTip": "D:\\Adam69Callouts\\Callouts\\BicycleBlockingRoadway.cs",
+              "RelativeToolTip": "Callouts\\BicycleBlockingRoadway.cs",
+              "ViewState": "AgIAAJMAAAAAAAAAAADwv54AAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-05T02:49:43.748Z",
+              "WhenOpened": "2026-12-02T22:37:50.989Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
             }
           ]
         }
