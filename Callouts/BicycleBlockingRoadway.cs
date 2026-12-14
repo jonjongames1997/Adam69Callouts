@@ -39,7 +39,7 @@ namespace Adam69Callouts.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of a bicycle blocking traffic");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Bicycle_Blocking_Roadway", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Bicycle_Blocking_Roadway_Audio", spawnpoint);
             CalloutMessage = "Abandoned bicycle left in the street";
             CalloutPosition = spawnpoint;
 
@@ -67,7 +67,6 @@ namespace Adam69Callouts.Callouts
             blip.Alpha = 0.8f;
             blip.IsRouteEnabled = true;
 
-            // Stop traffic around the spawn point
             StopTraffic();
 
             return base.OnCalloutAccepted();
@@ -153,7 +152,6 @@ namespace Adam69Callouts.Callouts
             if (blip != null && blip.Exists()) blip.Delete();
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Vehicle Blocking Crosswalk", "~b~You~w~: Dispatch, we are ~g~CODE4~w~. Show me back 10-8.");
 
-            // Restore traffic when the callout ends
             if (trafficStopped) RestoreTraffic();
 
             if (Settings.MissionMessages)
