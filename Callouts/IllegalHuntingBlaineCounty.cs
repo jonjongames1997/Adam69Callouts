@@ -41,7 +41,7 @@ namespace Adam69Callouts.Callouts
 
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of illegal hunting of endangered species in Blaine County. Park Ranger requesting assistance.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_BRANDISHING_WEAPON_02", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Illegal_Hunting_Crimes_01", spawnpoint);
             CalloutMessage = "Illegal Hunting Reported";
             CalloutPosition = spawnpoint;
 
@@ -166,7 +166,7 @@ namespace Adam69Callouts.Callouts
             {
                 if (Settings.HelpMessages)
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to speak with the Park Ranger.");
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to speak with the Park Ranger.");
                 }
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -187,7 +187,7 @@ namespace Adam69Callouts.Callouts
             {
                 if (Settings.HelpMessages && counter == 1)
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to question the suspect.");
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to question the suspect.");
                 }
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -286,7 +286,7 @@ namespace Adam69Callouts.Callouts
             {
                 if (LSPD_First_Response.Mod.API.Functions.IsPedArrested(suspect) || LSPD_First_Response.Mod.API.Functions.IsPedStoppedByPlayer(suspect))
                 {
-                    Game.DisplayHelp("The suspect has been detained. End the callout with ~y~" + Settings.EndCall.ToString() + "~w~.");
+                    Game.DisplayHelp("The suspect has been detained. End the callout with ~y~" + Settings.EndCall + "~w~.");
                 }
 
                 if (suspect.IsDead)
@@ -302,6 +302,12 @@ namespace Adam69Callouts.Callouts
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You have fallen in the line of duty.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
+                }
+                else
+                {
+                    Settings.MissionMessages = false;
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                 }
 
                 if (Settings.EnableLogs)
@@ -335,12 +341,17 @@ namespace Adam69Callouts.Callouts
             }
 
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Illegal Hunting", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
 
             if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "Wildlife protected. You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
+            }
+            else
+            {
+                Settings.MissionMessages = false;
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
 
             base.End();
