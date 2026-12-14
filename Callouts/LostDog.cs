@@ -41,7 +41,7 @@ namespace Adam69Callouts.Callouts
             spawnPoint = LocationChooser.ChooseNearestLocation(possible);
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 80f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Caller reports a lost dog possibly wandering into traffic. Owner on scene requesting assistance.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("ANIMAL_DISTURBANCE_01", spawnPoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Lost_Dog_Crimes_01", spawnPoint);
             CalloutMessage = "Lost Dog Reported";
             CalloutPosition = spawnPoint;
             return base.OnBeforeCalloutDisplayed();
@@ -111,7 +111,7 @@ namespace Adam69Callouts.Callouts
                 {
                     if (Settings.HelpMessages)
                     {
-                        Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to speak with the owner.");
+                        Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to speak with the owner.");
                     }
 
                     if (Game.IsKeyDown(Settings.Dialog))
