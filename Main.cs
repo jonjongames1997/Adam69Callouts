@@ -200,7 +200,6 @@ namespace Adam69Callouts
             if (Settings.DerangedDrunkenFeller) { Functions.RegisterCallout(typeof(DerangedDrunkenFeller)); }
             if (Settings.DeadBirdOnTheRoad) { Functions.RegisterCallout(typeof(DeadBirdOnTheRoad)); }
             if (Settings.KnifeAttack) { Functions.RegisterCallout(typeof(KnifeAttack)); }
-            if (Settings.LSIAAirportIncident) { Functions.RegisterCallout(typeof(LSIAAirportIncident)); }
             if (Settings.SpectrumAlertFlorida) { Functions.RegisterCallout(typeof(SpectrumAlertFlorida)); }
             if (Settings.IllegalHuntingBlaineCounty) { Functions.RegisterCallout(typeof(IllegalHuntingBlaineCounty)); }
             if (Settings.LostDogCallout) { Functions.RegisterCallout(typeof(LostDog)); }
