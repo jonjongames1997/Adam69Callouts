@@ -56,7 +56,7 @@ namespace Adam69Callouts.Callouts
 
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Bicycle Pursuit", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 3~w~.");
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Respond_Code_3_Audio");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Bicycle_Pursuit_Respond_Code_3_Audio");
 
             bicycle = new Vehicle(bikeList[new Random().Next((int)bikeList.Length)], spawnpoint);
             bicycle.IsPersistent = true;
