@@ -43,7 +43,7 @@ namespace Adam69Callouts.Callouts
 
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Disabled vehicle blocking traffic. Traffic control needed.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Disabled_Vehicle_01", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Disabled_Vehicle_Crimes_01", spawnpoint);
             CalloutMessage = "Disabled Vehicle";
             CalloutPosition = spawnpoint;
 
