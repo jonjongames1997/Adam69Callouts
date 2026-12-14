@@ -40,7 +40,49 @@ namespace Adam69Callouts
 
         internal static float TrafficStopRadius { get; set; } = 60f; 
         internal static float TrafficDensityMultiplier { get; set; } = 0f; //0 = no traffic,1 = normal
-        internal static float TrafficRestoreMultiplier { get; set; } = 1f; 
+        internal static float TrafficRestoreMultiplier { get; set; } = 1f;
+
+        internal static bool NPCAISupport { get; set; } = false;
+        internal static bool NPCAIInstalled { get; private set; }
+
+        private static bool DetectNPCAIInstalled()
+        {
+            string pluginDirectory = "Plugins\\LSPDFR";
+
+            if (!System.IO.Directory.Exists(pluginDirectory))
+            {
+                return false;
+            }
+
+            try
+            {
+                foreach (string pluginFile in System.IO.Directory.GetFiles(
+                    pluginDirectory,
+                    "*.dll",
+                    System.IO.SearchOption.AllDirectories))
+                {
+                    string assemblyName = System.IO.Path.GetFileNameWithoutExtension(pluginFile)
+                        .Replace("_", "")
+                        .Replace("-", "")
+                        .Replace(" ", "");
+
+                    if (assemblyName.IndexOf("NPCAI", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        return true;
+                    }
+                }
+            }
+            catch (System.IO.IOException)
+            {
+                return false;
+            }
+            catch (System.UnauthorizedAccessException)
+            {
+                return false;
+            }
+
+            return false;
+        }
 
         internal static void LoadSettings()
         {
@@ -113,6 +155,9 @@ namespace Adam69Callouts
                 restore = Settings.TrafficRestoreMultiplier;
             }
             TrafficRestoreMultiplier = restore;
+
+            NPCAISupport = initializationFile.ReadBoolean("Settings", "NPCAISupport", false);
+            NPCAIInstalled = DetectNPCAIInstalled();
         }
 
         internal static void SaveConfigSettings()
@@ -153,6 +198,7 @@ namespace Adam69Callouts
             ini.Write("Callouts", "RoadDebris", true);
             ini.Write("Callouts", "DisabledVehicle", true);
             ini.Write("Keys", "InteractKey", Keys.E);
+            ini.Write("Settings", "NPCAISupport", NPCAISupport);
 
             // Traffic settings
             ini.Write("Traffic", "StopRadius", TrafficStopRadius);
@@ -161,5 +207,14 @@ namespace Adam69Callouts
         }
 
         public static readonly string PluginVersion = "0.4.9";
+
+
+        internal static void DisplaySubtitle(string subtitle)
+        {
+            if (!NPCAISupport || !NPCAIInstalled)
+            {
+                Game.DisplaySubtitle(subtitle);
+            }
+        }
     }
 }
