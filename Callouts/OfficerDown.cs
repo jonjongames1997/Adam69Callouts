@@ -56,7 +56,7 @@ namespace Adam69Callouts.Callouts
             vehicleSpawn = new(140.00f, -1308.37f, 29.00f);
             vehicleHeading = 46.70f;
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_DOWN_02", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Officer_Down_Crimes_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Officer Down Reported by an unkown civilian");
             CalloutMessage = "Officer Down Reported";
             CalloutPosition = spawnpoint;
@@ -69,10 +69,6 @@ namespace Adam69Callouts.Callouts
             if (Settings.EnableLogs)
             {
                 Game.LogTrivial("Adam69 Callouts [LOG]: Officer Down callout has been accepted!");
-            }
-            else
-            {
-                Settings.EnableLogs = false;
             }
 
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Officer Down", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code3~w~.");
@@ -215,7 +211,7 @@ namespace Adam69Callouts.Callouts
                         });
                     }
 
-                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                    if (Game.IsKeyDown(Settings.Dialog))
                     {
                         counter++;
 
@@ -252,16 +248,18 @@ namespace Adam69Callouts.Callouts
                         {
                             BigMessageThread bigMessage = new BigMessageThread();
                             bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                         }
                         else
                         {
                             Settings.MissionMessages = false;
+                            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                         }
 
                         End();
                     }
 
-                    if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+                    if (Game.IsKeyDown(Settings.EndCall))
                     {
                         End();
                     }
@@ -280,7 +278,6 @@ namespace Adam69Callouts.Callouts
             if (suspectBlip != null && suspectBlip.Exists()) suspectBlip.Delete();
             if (emergencyVehicle != null && emergencyVehicle.Exists()) emergencyVehicle.Delete();
             if (officerVehicleBlip != null && officerVehicleBlip.Exists()) officerVehicleBlip.Delete();
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Officer Down", "~b~You~w~: We are Code4. Show me back10-8!");
             base.End();
 
@@ -290,10 +287,13 @@ namespace Adam69Callouts.Callouts
                 BigMessageThread bigMessage = new BigMessageThread();
 
                 bigMessage.MessageInstance.ShowColoredShard("CODE4", "The scene is now secure.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
             else
             {
                 Settings.MissionMessages = false;
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
 
 
