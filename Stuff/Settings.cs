@@ -29,7 +29,6 @@ namespace Adam69Callouts
         internal static Keys RequestTowTruck { get; set; } = Keys.L;
         internal static Keys InteractKey {get; set; } = Keys.E;
         public static bool EnableLogs { get; set; }
-        internal static bool LSIAAirportIncident { get; set; } = false; // Disabled for a complete rewrite of the callout
         internal static bool IllegalHuntingBlaineCounty { get; set; } = true;
         internal static bool LostDogCallout { get; set; } = true;
         internal static bool SpectrumAlertFlorida { get; set; } = true;
@@ -125,7 +124,6 @@ namespace Adam69Callouts
             CallAnimalControlKey = initializationFile.ReadEnum<Keys>("Keys", "CallAnimalControlKey", Keys.NumPad1);
             CallAmbulanceKey = initializationFile.ReadEnum<Keys>("Keys", "CallAmbulanceKey", Keys.K);
             RequestTowTruck = initializationFile.ReadEnum<Keys>("Keys", "RequestTowTruck", Keys.L);
-            Settings.LSIAAirportIncident = initializationFile.ReadBoolean("Callouts", "LSIAAirportIncident", false);
             Settings.IllegalHuntingBlaineCounty = initializationFile.ReadBoolean("Callouts", "IllegalHuntingBlaineCounty", true);
             Settings.SpectrumAlertFlorida = initializationFile.ReadBoolean("Callouts", "SpectrumAlertFlorida", true);
             Settings.LostDogCallout = initializationFile.ReadBoolean("Callouts", "LostDog", true);
@@ -189,7 +187,6 @@ namespace Adam69Callouts
             ini.Write("Keys", "RequestVehicleInfo", Keys.P);
             ini.Write("Keys", "RequestTowTruck", Keys.L);
             ini.Write("Settings", "EnableLogs", false);
-            ini.Write("Callouts", "LSIAAirportIncident", false);
             ini.Write("Callouts", "IllegalHuntingBlaineCounty", true);
             ini.Write("Callouts", "SpectrumAlertFlorida", true);
             ini.Write("Callouts", "LostDog", true);
