@@ -33,7 +33,7 @@ namespace Adam69Callouts.Callouts
             spawnPoint = LocationChooser.ChooseNearestLocation(Intersections.ToList());
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Traffic lights are out at an intersection, multiple vehicles stuck and minor collisions reported.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("TRAFFIC_ACCIDENT_01", spawnPoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Traffic_Light_Out_Crimes_01", spawnPoint);
             CalloutMessage = "Traffic Lights Out - Intersection";
             CalloutPosition = spawnPoint;
             return base.OnBeforeCalloutDisplayed();
@@ -155,6 +155,12 @@ namespace Adam69Callouts.Callouts
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You have fallen in the line of duty.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio");
+                }
+                else
+                {
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio");
                 }
 
                 if (Settings.EnableLogs)
@@ -189,8 +195,14 @@ namespace Adam69Callouts.Callouts
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "Intersection cleared. You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-            }
 
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
+            }
+            
             base.End();
 
             if (Settings.EnableLogs)

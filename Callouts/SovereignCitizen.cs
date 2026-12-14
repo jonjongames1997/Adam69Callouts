@@ -12,7 +12,6 @@ namespace Adam69Callouts.Callouts
     {
         private enum ScenarioType { TrafficStop, CheckpointRefusal, ProtestBlocking, ArmedRefusal }
 
-        // Instance fields (avoid shared state between callout instances)
         private ScenarioType _scenario;
         private Ped _suspect;
         private Ped _passenger;
@@ -23,27 +22,23 @@ namespace Adam69Callouts.Callouts
         private bool _suspectArmed;
         private bool _suspectAggressive;
 
-        // Pools and constants
         private static readonly Random s_random = new Random();
         private static readonly string[] VehiclePool = new[] { "sentinel", "regina", "felon", "cog55", "stafford" };
         private static readonly string[] PedPool = new[] { "s_m_m_prisoner_01", "g_m_m_chigoon_02", "a_m_m_farmer_01", "a_f_y_tourist_01" };
         private static readonly string[] WeaponPool = new[] { "weapon_pistol", "weapon_sawnoffshotgun", "weapon_microsmg" };
 
-        // Reusable audio / UI constants
         private const string NotifyTexture = "web_adam69callouts";
         private const string CalloutTitle = "Sovereign Citizen";
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            // Choose a semi-urban street or intersection near player
             _spawnPoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around2D(250f, 700f));
             ShowCalloutAreaBlipBeforeAccepting(_spawnPoint, 120f);
 
-            // Random scenario selection
             _scenario = (ScenarioType)s_random.Next(0, Enum.GetNames(typeof(ScenarioType)).Length);
 
             CalloutInterfaceAPI.Functions.SendMessage(this, "Sovereign Citizen report: refusal to comply with lawful orders or obstruction.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("SUSPICIOUS_PERSON_02", _spawnPoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Sovereign_Citizen_Crimes_01", _spawnPoint);
             CalloutMessage = "Sovereign Citizen Disturbance";
             CalloutPosition = _spawnPoint;
 
@@ -189,6 +184,12 @@ namespace Adam69Callouts.Callouts
                     {
                         var bigMessage = new BigMessageThread();
                         bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You have fallen in the line of duty.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
+                    }
+                    else
+                    {
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                     }
 
                     LogIfEnabled("Adam69 Callouts: Sovereign Citizen callout failed - Player died.");
@@ -213,7 +214,7 @@ namespace Adam69Callouts.Callouts
             {
                 if (Settings.HelpMessages)
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to approach and begin lawful contact. Press ~y~" + Settings.RequestVehicleInfo.ToString() + "~w~ to request vehicle info.");
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to approach and begin lawful contact. Press ~y~" + Settings.RequestVehicleInfo.ToString() + "~w~ to request vehicle info.");
                 }
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -247,7 +248,7 @@ namespace Adam69Callouts.Callouts
                             _suspect.Tasks.FightAgainst(MainPlayer);
                             _suspect.Armor = 300;
                             Adam69Callouts.Common.PolicingRedefinedCompat.RequestPanicBackup(MainPlayer);
-                            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("OFFICERS_UNDER_FIRE");
+                            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Priority_Tone_01");
                         }
                         else
                         {
@@ -257,7 +258,7 @@ namespace Adam69Callouts.Callouts
                     }
                     else
                     {
-                        Game.DisplaySubtitle("~b~You~w~: Sir/Ma'am, failure to comply may result in arrest. Please step out.");
+                        Game.DisplaySubtitle("~b~You~w~: If you fail to comply may result in arrest. Please step out.");
                         GameFiber.Sleep(1500);
 
                         if (Settings.HelpMessages)
@@ -341,6 +342,12 @@ namespace Adam69Callouts.Callouts
                 {
                     var bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "Situation resolved. You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
+                }
+                else
+                {
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
                 }
             }
             catch (Exception ex)

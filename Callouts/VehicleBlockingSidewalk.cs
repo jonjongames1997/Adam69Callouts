@@ -23,7 +23,7 @@ namespace Adam69Callouts.Callouts
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_ROAD_BLOCKADE_01", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Vehicle_Obstructing_Sidewalk_Crimes_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A citizen reporting a vehicle blocking sidewalk.");
             CalloutMessage = "Vehicle Blocking Sidewalk Reported";
             CalloutPosition = spawnpoint;
@@ -68,7 +68,7 @@ namespace Adam69Callouts.Callouts
         {
             base.Process();
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.P))
+            if (Game.IsKeyDown(Settings.RequestVehicleInfo))
             {
                 if (motorVehicle != null && motorVehicle.Exists())
                 {
@@ -90,16 +90,19 @@ namespace Adam69Callouts.Callouts
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "You are now ~r~CODE 4~w~.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                 }
                 else
                 {
                     Settings.MissionMessages = false;
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                 }
 
                 End();
             }
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            if (Game.IsKeyDown(Settings.EndCall))
             {
                End();
             }
@@ -110,22 +113,24 @@ namespace Adam69Callouts.Callouts
             if (motorVehicle != null && motorVehicle.Exists()) motorVehicle.Delete();
             if (vehBlip != null && vehBlip.Exists()) vehBlip.Delete();
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Vehicle Blocking Sidewalk", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
 
             if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
                 bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
             else
             {
                 Settings.MissionMessages = false;
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
 
             base.End();
 
-            if(Settings.EnableLogs)
+            if (Settings.EnableLogs)
             {
                 Game.LogTrivial("Adam69 Callouts [LOG]: Vehicle Blocking Sidewalk callout has ended!");
             }

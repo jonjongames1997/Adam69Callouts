@@ -92,7 +92,7 @@ namespace Adam69Callouts.Callouts
             if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
 
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
                     HandleInteraction();
@@ -105,16 +105,18 @@ namespace Adam69Callouts.Callouts
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "You are now ~r~CODE 4~w~.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                 }
                 else
                 {
-                    Settings.MissionMessages = false;
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                 }
 
                 End();
             }
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            if (Game.IsKeyDown(Settings.EndCall))
             {
                 End();
             }
@@ -243,26 +245,25 @@ namespace Adam69Callouts.Callouts
             if (suspect != null && suspect.Exists()) suspect.Delete();
             if (susBlip != null && susBlip.Exists()) susBlip.Delete();
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Suspicious Person", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8..");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
 
             if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
                 bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
             else
             {
                 Settings.MissionMessages = false;
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
 
             if (Settings.EnableLogs)
             {
                 Game.LogTrivial("Adam69 Callouts [LOG]: Suspicious Person callout is code 4!");
-            }
-            else
-            {
-                Settings.EnableLogs = false;
             }
 
             base.End();

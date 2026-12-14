@@ -65,7 +65,7 @@ namespace Adam69Callouts.Callouts
 
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Traffic accident reported. Units respond Code 3.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("WE_HAVE CRIME_TRAFFIC_COLLISION IN_OR_ON_POSITION", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Traffic_Accident_Crimes_01", spawnpoint);
             CalloutMessage = "Traffic Accident";
             CalloutPosition = spawnpoint;
 
@@ -84,7 +84,7 @@ namespace Adam69Callouts.Callouts
 
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~y~Traffic Accident", $"~b~Dispatch~w~: {injuryStatus}. Respond ~r~Code 3~w~.");
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("CRIME_TRAFFIC_COLLISION");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Respond_Code_3_Audio");
 
             // Create vehicles
             string model1 = vehicleModels[rng.Next(vehicleModels.Length)];
@@ -215,10 +215,10 @@ namespace Adam69Callouts.Callouts
                 {
                     if (Settings.HelpMessages && conversationCounter == 0)
                     {
-                        Game.DisplayHelp("Press ~y~Y~w~ to speak with the drivers.");
+                        Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to speak with the drivers.");
                     }
 
-                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                    if (Game.IsKeyDown(Settings.Dialog))
                     {
                         conversationCounter++;
                         HandleConversation();
@@ -232,8 +232,16 @@ namespace Adam69Callouts.Callouts
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
                         bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "You are now ~r~CODE 4~w~.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                     }
+                    else
+                    {
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
+                    }
+                    
                     End();
+                    
                     return;
                 }
 
@@ -244,8 +252,16 @@ namespace Adam69Callouts.Callouts
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
                         bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Scene cleared. You are now ~r~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
                     }
+                    else
+                    {
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
+                    }
+                    
                     End();
+
                     return;
                 }
             }
@@ -331,12 +347,17 @@ namespace Adam69Callouts.Callouts
             SafeDeleteBlip(vehicle2Blip);
 
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~y~Traffic Accident", "~b~You~w~: Dispatch, accident scene cleared. We are ~g~Code 4~w~.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
 
             if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Return to patrol!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
 
             base.End();

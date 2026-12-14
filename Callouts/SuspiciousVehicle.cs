@@ -25,7 +25,7 @@ namespace Adam69Callouts.Callouts
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_SUSPICIOUS_ACTIVITY_01", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Suspicious_Vehicle_Crimes_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of a suspicious vehicle");
             CalloutMessage = "suspicious vehicle reported by a citizen.";
             CalloutPosition = spawnpoint;
@@ -77,7 +77,7 @@ namespace Adam69Callouts.Callouts
 
         public override void Process()
         {
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.P))
+            if (Game.IsKeyDown(Settings.RequestVehicleInfo))
             {
                 Adam69Callouts.Common.PolicingRedefinedCompat.RunVehicleThroughDispatch(motorVehicle, true, true, true);
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Dispatch_Audio");
@@ -94,10 +94,13 @@ namespace Adam69Callouts.Callouts
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "You are now ~r~CODE 4~w~.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                 }
                 else
                 {
                     Settings.MissionMessages = false;
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                 }
 
                 End();
@@ -116,7 +119,6 @@ namespace Adam69Callouts.Callouts
             if (motorVehicle.Exists()) motorVehicle.Delete();
             if (vehBlip.Exists()) vehBlip.Delete();
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Suspicious Vehicle", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
 
             base.End();
 
@@ -125,19 +127,19 @@ namespace Adam69Callouts.Callouts
                 BigMessageThread bigMessage = new BigMessageThread();
 
                 bigMessage.MessageInstance.ShowColoredShard("Callout Completed!", "You are now ~g~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
             else
             {
                 Settings.MissionMessages = false;
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
 
             if (Settings.EnableLogs)
             {
                 Game.LogTrivial("Adam69 Callouts [LOG]: Suspicious Vehicle callout is Code 4!");
-            }
-            else
-            {
-                Settings.EnableLogs = false;
             }
         }
     }

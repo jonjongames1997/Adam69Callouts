@@ -33,7 +33,7 @@ namespace Adam69Callouts.Callouts
 
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Road debris creating a traffic hazard. Units respond to clear roadway.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CITIZENS_REPORT CRIME_SUSPICIOUS_ACTIVITY IN_OR_ON_POSITION", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("Adam69Callouts_Road_Debris_Crimes_01", spawnpoint);
             CalloutMessage = "Road Debris";
             CalloutPosition = spawnpoint;
 
@@ -124,9 +124,9 @@ namespace Adam69Callouts.Callouts
                         {
                             if (MainPlayer.DistanceTo(debrisItems[i]) <= 2f)
                             {
-                                Game.DisplayHelp("Press ~y~E~w~ to clear this debris.");
+                                Game.DisplayHelp("Press ~y~" + Settings.PickUp + "~w~ to clear this debris.");
 
-                                if (Game.IsKeyDown(System.Windows.Forms.Keys.E))
+                                if (Game.IsKeyDown(Settings.PickUp))
                                 {
                                     // Play pickup animation
                                     MainPlayer.Tasks.PlayAnimation(new AnimationDictionary("anim@move_m@trash"), "pickup", -1f, AnimationFlags.UpperBodyOnly);
@@ -164,8 +164,16 @@ namespace Adam69Callouts.Callouts
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
                         bigMessage.MessageInstance.ShowColoredShard("Callout Failed!", "You are now ~r~CODE 4~w~.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
                     }
+                    else
+                    {
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Failed_Audio_01");
+                    }
+                    
                     End();
+                    
                     return;
                 }
 
@@ -176,7 +184,13 @@ namespace Adam69Callouts.Callouts
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
                         bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "You are now ~r~CODE 4~w~.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
                     }
+                    else
+                    {
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
+                    }
+
                     End();
                     return;
                 }
@@ -206,12 +220,17 @@ namespace Adam69Callouts.Callouts
             SafeDeleteBlip(debrisBlip);
 
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~y~Road Debris", "~b~You~w~: Dispatch, roadway cleared. We are ~g~Code 4~w~.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Code_4_Audio");
 
             if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Return to patrol!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Adam69Callouts_Callout_Completed_Audio");
             }
 
             base.End();
