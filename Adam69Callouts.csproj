@@ -138,6 +138,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Adam69Callouts.ini" />
+    <None Include="ini Plugins\LSPDFR\Adam69Callouts\Adam69Callouts.ini" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
