@@ -158,7 +158,6 @@ namespace Adam69Callouts.Callouts
 
         public override void Process()
         {
-            // keep exception handling localized so we don't swallow normal flow
             try
             {
                 HandleConversation();
